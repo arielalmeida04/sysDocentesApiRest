@@ -252,15 +252,6 @@ lsof -i :3001
 ## 📝 Licencia
 
 Este proyecto está bajo la licencia ISC. Consulta el archivo LICENSE para más detalles.
-
-## 👨‍💻 Autor
-
-Desarrollado como parte del programa Universidad Dev Senior
-
-## 📞 Contacto y Soporte
-
-Para reportar problemas o sugerencias, abre un issue en el repositorio.
-
 ---
 
-**Última actualización:** Abril 2026
+**Última actualización:** Junio 2026
