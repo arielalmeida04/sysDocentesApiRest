@@ -1,0 +1,420 @@
+/* ─────────────────────────────────────────────
+  IMPORTS
+───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─────────────────────────────────────────────
+VARIABLES
+───────────────────────────────────────────── */
+:root {
+  --bg-base:        #111827;
+  --bg-surface:     #1a2535;
+  --bg-card:        #1f2f45;
+  --bg-input:       #162032;
+  --bg-row-hover:   #1e3250;
+
+  --accent:         #22d3ee;
+  --accent-glow:    rgba(34, 211, 238, 0.18);
+  --accent-dark:    #0e9ab5;
+
+  --success:        #22c55e;
+  --success-dark:   #15803d;
+  --danger:         #ef4444;
+  --danger-dark:    #b91c1c;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #7e9bbf;
+  --text-muted:     #435a72;
+
+  --border:         rgba(34, 211, 238, 0.12);
+  --border-hover:   rgba(34, 211, 238, 0.35);
+
+  --radius-sm:      6px;
+  --radius-md:      12px;
+  --radius-lg:      18px;
+
+  --shadow-card:    0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-glow:    0 0 20px rgba(34, 211, 238, 0.15);
+
+  --font-display:   'Syne', sans-serif;
+  --font-body:      'DM Sans', sans-serif;
+
+  --transition:     all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────
+RESET & BASE
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────────
+  APP CONTAINER
+───────────────────────────────────────────── */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────────
+FORM SECTION
+───────────────────────────────────────────── */
+.form-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px 32px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea decorativa superior */
+.form-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.form-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+/* ─────────────────────────────────────────────
+  FORM GRID
+───────────────────────────────────────────── */
+.docente-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px 24px;
+}
+
+/* Los botones ocupan toda la fila */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ─────────────────────────────────────────────
+  FORM GROUPS
+───────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: var(--border-hover);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--accent);
+  background: rgba(22, 32, 50, 0.9);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Select arrow personalizada */
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237e9bbf' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* ─────────────────────────────────────────────
+ BUTTONS
+───────────────────────────────────────────── */
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 10px 22px;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Primario — cian */
+.btn-primary {
+  background: var(--accent);
+  color: #0a1520;
+  font-weight: 700;
+  flex: 1;
+  padding: 13px;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.25);
+}
+
+.btn-primary:hover {
+  background: #38e8ff;
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Secundario — outline */
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  padding: 13px 28px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: rgba(34, 211, 238, 0.05);
+}
+
+/* Editar — verde */
+.btn-edit {
+  background: var(--success);
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-edit:hover {
+  background: #16a34a;
+  box-shadow: 0 3px 10px rgba(34, 197, 94, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Eliminar — rojo */
+.btn-delete {
+  background: var(--danger);
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ─────────────────────────────────────────────
+ TABLE SECTION
+───────────────────────────────────────────── */
+.table-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 36px 28px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+}
+
+.table-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+
+.table-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.empty-message {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 48px 0;
+  font-style: italic;
+}
+
+/* ───────────────────────────────────────────── TABLE
+───────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.docentes-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+/* HEAD */
+.docentes-table thead tr {
+  background: var(--bg-input);
+}
+
+.docentes-table thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.docentes-table thead th:first-child {
+  border-radius: var(--radius-sm) 0 0 0;
+}
+.docentes-table thead th:last-child {
+  border-radius: 0 var(--radius-sm) 0 0;
+}
+
+/* BODY */
+.docentes-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.docentes-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.docentes-table tbody tr:hover {
+  background: var(--bg-row-hover);
+}
+
+.docentes-table tbody td {
+  padding: 14px 16px;
+  color: var(--text-primary);
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+/* Columna acciones */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ──────────── RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 24px 16px 60px;
+  }
+
+  .form-section,
+  .table-section {
+    padding: 28px 20px;
+  }
+
+  .docente-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .docentes-table {
+    font-size: 0.8rem;
+  }
+
+  .docentes-table thead th,
+  .docentes-table tbody td {
+    padding: 10px 10px;
+  }
+}
