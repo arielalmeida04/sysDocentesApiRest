@@ -1,3 +1,4 @@
+<img width="1903" height="916" alt="asdasdasdassadasda" src="https://github.com/user-attachments/assets/95029409-2c06-4dd6-85cb-5cd1dd35043e" />
 # sysDocentesApiRest - Sistema de Gestión de Docentes
 
 Un proyecto full-stack para la gestión de información de docentes en instituciones educativas. Combina una aplicación React en el frontend con un servidor Node.js/Express en el backend, utilizando MySQL como base de datos.
